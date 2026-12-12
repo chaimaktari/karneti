@@ -1,0 +1,24 @@
+# Secrets
+.env
+*.env
+!.env.example
+*.jks
+*.keystore
+key.properties
+# Builds
+build/
+target/
+.dart_tool/
+# Audio recordings (never commit customer voice data)
+*.m4a
+*.wav
+*.ogg
+*.webm
+*.opus
+audio/
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

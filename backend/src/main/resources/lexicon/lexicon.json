@@ -1,0 +1,88 @@
+{
+  "version": 2,
+  "units": {
+    "kg": ["kg", "kgs", "kilo", "kilos", "kilogramme", "kilogrammes", "كيلو", "كغ", "كلغ"],
+    "g": ["g", "gr", "gramme", "grammes", "gram", "غرام", "غ"],
+    "l": ["l", "litre", "litres", "ltr", "litra", "ليتر", "لتر", "ليترو"],
+    "piece": ["piece", "pieces", "pc", "pcs", "حبه", "حبات", "7abba", "habba", "7abbat", "habbat"],
+    "tray": ["plateau", "plateaux", "plato", "بلاطو"],
+    "pack": ["paquet", "paquets", "bako", "باكو"],
+    "box": ["boite", "boites", "3olba", "علبه", "علب"],
+    "bottle": ["bouteille", "bouteilles", "dbouza", "دبوزه"]
+  },
+  "numbers": {
+    "1": ["wa7ed", "wahed", "wa7da", "wahda", "واحد", "وحده", "un", "une"],
+    "2": ["zouz", "zouj", "zoz", "juj", "زوز", "جوج", "زوزه", "اثنين", "ثنين", "deux"],
+    "3": ["thletha", "tletha", "tlatha", "tlata", "thlatha", "ثلاثه", "ثلاث", "تلاته", "trois"],
+    "4": ["arb3a", "arba", "ارب3ه", "اربعه", "اربع", "quatre"],
+    "5": ["khamsa", "5amsa", "خمسه", "خمس", "cinq"],
+    "6": ["setta", "sitta", "سته", "ست", "six"],
+    "7": ["sab3a", "seb3a", "سبعه", "سبع", "sept"],
+    "8": ["thmanya", "thmenya", "tmanya", "ثمنيه", "ثمانيه", "huit"],
+    "9": ["tes3a", "tis3a", "تسعه", "تسع", "neuf"],
+    "10": ["3achra", "achra", "عشره", "dix"],
+    "12": ["douze", "طناش", "tna4", "tnach"]
+  },
+  "fractions": {
+    "0.5": ["nss", "nos", "nouss", "nes", "nsf", "نص", "نصف", "demi", "demie", "moitie"],
+    "0.25": ["rob3", "rboa", "rbo3", "ربع", "quart"]
+  },
+  "conjunctions": ["w", "wa", "و", "et", "ou", "زاده", "zeda", "zada", "aussi", "plus"],
+  "currencies": ["dt", "tnd", "dinar", "dinars", "millime", "millimes", "مليم", "دينار", "دنانير", "فرنك", "franc", "francs", "frank"],
+  "negations": ["bla", "blech", "bilech", "بلاش", "sans", "pas", "non", "mouch", "موش", "مش", "لا", "ma3adech", "ماعادش"],
+  "trades": {
+    "GROCERY": [
+      {"id": "tomato", "fr": "Tomates", "ar": "طماطم", "units": ["kg", "g", "piece"], "aliases": ["طماطم", "طماطيم", "tmatem", "tmatim", "tomate", "tomates"]},
+      {"id": "tomato_paste", "fr": "Concentré de tomates", "ar": "طماطم معجون", "units": ["box", "g", "kg"], "aliases": ["salsa", "سلسه", "concentre", "concentre de tomates", "tomate concentree", "دبل كونسنتري"]},
+      {"id": "bread", "fr": "Pain", "ar": "خبز", "units": ["piece"], "aliases": ["خبز", "خبزه", "khobz", "khobza", "pain", "pains", "baguette", "baguettes"]},
+      {"id": "milk", "fr": "Lait", "ar": "حليب", "units": ["l", "piece", "box", "bottle"], "aliases": ["حليب", "7lib", "hlib", "lait"]},
+      {"id": "eggs", "fr": "Œufs", "ar": "عظم", "units": ["tray", "piece"], "aliases": ["عظم", "عظمه", "3dham", "3adham", "adham", "oeuf", "oeufs", "œuf", "œufs"]},
+      {"id": "sugar", "fr": "Sucre", "ar": "سكر", "units": ["kg", "g", "pack"], "aliases": ["سكر", "sokkar", "soukar", "sukkar", "sucre"]},
+      {"id": "oil", "fr": "Huile", "ar": "زيت", "units": ["l", "bottle"], "aliases": ["زيت", "zit", "zeit", "huile"]},
+      {"id": "coffee", "fr": "Café", "ar": "قهوه", "units": ["g", "kg", "pack"], "aliases": ["قهوه", "9ahwa", "qahwa", "kahwa", "cafe"]},
+      {"id": "tea", "fr": "Thé", "ar": "تاي", "units": ["g", "pack", "box"], "aliases": ["تاي", "tey", "tay", "the"]},
+      {"id": "pasta", "fr": "Pâtes", "ar": "مقرونه", "units": ["pack", "kg", "g"], "aliases": ["مقرونه", "ma9rouna", "makrouna", "maqrouna", "pates", "spaghetti"]},
+      {"id": "couscous", "fr": "Couscous", "ar": "كسكسي", "units": ["kg", "pack"], "aliases": ["كسكسي", "kosksi", "kousksi", "couscous"]},
+      {"id": "semolina", "fr": "Semoule", "ar": "سميد", "units": ["kg"], "aliases": ["سميد", "smid", "semoule"]},
+      {"id": "flour", "fr": "Farine", "ar": "فارينه", "units": ["kg"], "aliases": ["فارينه", "faryna", "farina", "farine"]},
+      {"id": "water", "fr": "Eau", "ar": "ماء", "units": ["bottle", "l", "pack"], "aliases": ["ماء", "ميه", "eau"]},
+      {"id": "cheese", "fr": "Fromage", "ar": "جبن", "units": ["g", "kg", "piece", "box"], "aliases": ["جبن", "جبنه", "jben", "jbon", "fromage"]},
+      {"id": "yogurt", "fr": "Yaourt", "ar": "ياغرت", "units": ["piece"], "aliases": ["ياغرت", "ياوورت", "yaourt", "yaghourt", "yogourt"]},
+      {"id": "harissa", "fr": "Harissa", "ar": "هريسه", "units": ["box", "g"], "aliases": ["هريسه", "harissa", "hrissa"]},
+      {"id": "tuna", "fr": "Thon", "ar": "تن", "units": ["box", "g"], "aliases": ["تن", "ton", "thon"]},
+      {"id": "butter", "fr": "Beurre", "ar": "زبده", "units": ["g", "piece"], "aliases": ["زبده", "zebda", "zibda", "beurre"]},
+      {"id": "salt", "fr": "Sel", "ar": "ملح", "units": ["kg", "pack"], "aliases": ["ملح", "mel7", "melh", "sel"]},
+      {"id": "potato", "fr": "Pommes de terre", "ar": "بطاطا", "units": ["kg", "g"], "aliases": ["بطاطا", "batata", "pomme de terre", "pommes de terre"]},
+      {"id": "onion", "fr": "Oignons", "ar": "بصل", "units": ["kg", "g"], "aliases": ["بصل", "bsal", "basal", "oignon", "oignons"]},
+      {"id": "soap", "fr": "Savon", "ar": "صابون", "units": ["piece", "bottle"], "aliases": ["صابون", "saboun", "savon"]},
+      {"id": "bleach", "fr": "Javel", "ar": "جافال", "units": ["l", "bottle"], "aliases": ["جافال", "javel", "jafel", "jifel"]}
+    ],
+    "PRODUCE": [
+      {"id": "tomato", "fr": "Tomates", "ar": "طماطم", "units": ["kg", "g"], "aliases": ["طماطم", "طماطيم", "tmatem", "tmatim", "tomate", "tomates"]},
+      {"id": "potato", "fr": "Pommes de terre", "ar": "بطاطا", "units": ["kg", "g"], "aliases": ["بطاطا", "batata", "pomme de terre", "pommes de terre"]},
+      {"id": "onion", "fr": "Oignons", "ar": "بصل", "units": ["kg", "g"], "aliases": ["بصل", "bsal", "basal", "oignon", "oignons"]},
+      {"id": "pepper", "fr": "Piments", "ar": "فلفل", "units": ["kg", "g"], "aliases": ["فلفل", "felfel", "filfil", "piment", "piments", "poivron", "poivrons"]},
+      {"id": "apple", "fr": "Pommes", "ar": "تفاح", "units": ["kg", "g"], "aliases": ["تفاح", "tfe7", "toufe7", "tfah", "pomme", "pommes"]},
+      {"id": "orange", "fr": "Oranges", "ar": "برتقال", "units": ["kg", "g"], "aliases": ["برتقال", "bordgen", "bordguen", "burtugal", "orange", "oranges"]},
+      {"id": "banana", "fr": "Bananes", "ar": "بنان", "units": ["kg", "g"], "aliases": ["بنان", "موز", "banane", "bananes", "banan"]},
+      {"id": "lemon", "fr": "Citrons", "ar": "قارص", "units": ["kg", "g"], "aliases": ["قارص", "9ares", "qares", "citron", "citrons"]},
+      {"id": "carrot", "fr": "Carottes", "ar": "سفناريه", "units": ["kg", "g"], "aliases": ["سفناريه", "sfenarya", "sfinarya", "carotte", "carottes"]}
+    ],
+    "CLOTHING": [
+      {"id": "trousers", "fr": "Pantalon", "ar": "سروال", "units": ["piece"], "aliases": ["سروال", "serwel", "sirwel", "pantalon", "pantalons"]},
+      {"id": "shirt", "fr": "Chemise", "ar": "سوريه", "units": ["piece"], "aliases": ["سوريه", "souriya", "chemise", "chemises"]},
+      {"id": "socks", "fr": "Chaussettes", "ar": "كلسيطه", "units": ["piece"], "aliases": ["كلسيطه", "kalsita", "chaussette", "chaussettes"]}
+    ],
+    "MECHANIC": [
+      {"id": "engine_oil", "fr": "Huile moteur", "ar": "زيت موتور", "units": ["l", "bottle"], "aliases": ["زيت موتور", "zit moteur", "huile moteur", "vidange"]},
+      {"id": "filter", "fr": "Filtre", "ar": "فيلتر", "units": ["piece"], "aliases": ["فيلتر", "filtre", "filtres"]},
+      {"id": "spark_plug", "fr": "Bougie", "ar": "بوجيه", "units": ["piece"], "aliases": ["بوجيه", "bougie", "bougies", "boujia"]}
+    ],
+    "HARDWARE": [
+      {"id": "cement", "fr": "Ciment", "ar": "سيمان", "units": ["pack", "kg"], "aliases": ["سيمان", "siman", "ciment"]},
+      {"id": "screws", "fr": "Vis", "ar": "براغي", "units": ["piece", "box"], "aliases": ["براغي", "vis", "boulon", "boulons"]},
+      {"id": "paint", "fr": "Peinture", "ar": "دهن", "units": ["l", "box"], "aliases": ["دهن", "dhen", "peinture"]}
+    ],
+    "OTHER": []
+  }
+}

@@ -1,0 +1,12 @@
+karneti:
+  auth:
+    jwt-secret: test-only-secret-0123456789abcdef0123456789
+    otp-pepper: test-only-pepper-0123456789
+    cors-origins: http://localhost:5173
+    cookie-secure: false
+  voice:
+    deepgram-api-key: test-only-not-a-real-key
+    deepgram-url: http://127.0.0.1:9/never-called
+    storage-dir: ${java.io.tmpdir}/karneti-voice-test
+    worker-enabled: false
+    monthly-notes-per-business: 5

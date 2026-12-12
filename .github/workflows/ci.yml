@@ -1,0 +1,120 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21', cache: maven }
+      # Docker is available on ubuntu runners: tests use the real PostgreSQL. No Deepgram key: live test skipped.
+      - run: ./mvnw -B verify
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: backend-reports, path: backend/target/surefire-reports, retention-days: 7 }
+
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.50.3', channel: stable, cache: true }
+      - run: flutter pub get
+        working-directory: app
+      - run: dart format --output=none --set-exit-if-changed lib test
+        working-directory: app
+      - run: flutter analyze
+        working-directory: app
+      - run: flutter test
+        working-directory: app
+
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Secrets in history
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Vulnerable dependencies (Maven + pub lockfiles)
+        uses: google/osv-scanner-action/osv-scanner-action@v2
+        with:
+          scan-args: |-
+            --lockfile=app/pubspec.lock
+            --recursive
+            ./backend
+
+  build:
+    needs: [backend, app, scan]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.50.3', channel: stable, cache: true }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      # API URL per environment from a repository variable; nothing secret is compiled into the app.
+      - name: Flutter Web
+        run: ./scripts/build-web.sh "${{ vars.API_BASE_URL || 'https://staging.karneti.invalid' }}"
+      - name: Android APK + AAB (unsigned unless the upload key secrets exist)
+        working-directory: app
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEY_PROPERTIES: ${{ secrets.ANDROID_KEY_PROPERTIES }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_B64" ]; then
+            echo "$ANDROID_KEYSTORE_B64" | base64 -d > android/app/upload.jks
+            printf '%s\n' "$ANDROID_KEY_PROPERTIES" > android/key.properties
+          fi
+          api="${{ vars.API_BASE_URL || 'https://staging.karneti.invalid' }}"
+          flutter build apk --release --dart-define=API_BASE_URL="$api"
+          flutter build appbundle --release --dart-define=API_BASE_URL="$api"
+          rm -f android/app/upload.jks android/key.properties
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ github.sha }}
+          retention-days: 14
+          path: |
+            app/build/web
+            app/build/app/outputs/flutter-apk/app-release.apk
+            app/build/app/outputs/bundle/release/app-release.aab
+      - name: Backend image (pushed to GHCR only from main)
+        run: |
+          image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/karneti-backend:${{ github.sha }}
+          docker build -t "$image" backend
+          # The image must not carry secrets or the .env.
+          ! docker run --rm --entrypoint sh "$image" -c 'env; ls -la /app' | grep -E 'SECRET=.|PASSWORD=.|API_KEY=.|\.env'
+          if [ "${{ github.ref }}" = refs/heads/main ]; then
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+            docker push "$image"
+          fi
+
+  # Deployments are manual and gated: "staging" and "production" are GitHub environments with
+  # required reviewers. This job only prints the commands; the operator runs them on the server
+  # (docs/OPERATIONS.md). No automatic production deploy.
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: |
+          echo "Approved image: ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/karneti-backend:${{ github.sha }}"
+          echo "On the server: ./scripts/backup.sh, then KARNETI_IMAGE=<that tag> docker compose ... up -d --wait, then ./scripts/smoke.sh"

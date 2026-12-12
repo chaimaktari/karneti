@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: karneti
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/karneti}
+    username: ${DB_USER:karneti}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      # /actuator/health/liveness and /readiness (DB included) for the proxy and Compose.
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+      show-components: never
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+
+karneti:
+  auth:
+    jwt-secret: ${KARNETI_JWT_SECRET:}
+    otp-pepper: ${KARNETI_OTP_PEPPER:}
+    issuer: ${KARNETI_ISSUER:https://api.karneti.local}
+    audience: karneti-app
+    access-ttl: 15m
+    refresh-ttl: 30d
+    otp-ttl: 10m
+    otp-max-attempts: 5
+    cors-origins: ${KARNETI_CORS_ORIGINS:}
+    cookie-secure: ${KARNETI_COOKIE_SECURE:true}
+    phone-login-enabled: false
+  voice:
+    # Server-side only; empty = voice disabled (manual notes keep working).
+    deepgram-api-key: ${DEEPGRAM_API_KEY:}
+    deepgram-url: ${DEEPGRAM_URL:https://api.deepgram.com/v1/listen}
+    model: nova-3
+    language: ar-TN
+    max-bytes: 10485760
+    max-duration: 60s
+    retention: 30d
+    monthly-notes-per-business: ${KARNETI_VOICE_QUOTA:200}
+    global-monthly-seconds: ${KARNETI_VOICE_BUDGET_SECONDS:36000}
+    max-attempts: 3
+    timeout: 60s
+    storage-dir: ${KARNETI_VOICE_DIR:./data/voice}
+    worker-enabled: true

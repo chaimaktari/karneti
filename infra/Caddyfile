@@ -1,0 +1,30 @@
+# Automatic HTTPS (Let's Encrypt) for the Web app and the API on one origin.
+{
+	email {$ACME_EMAIL}
+}
+
+{$KARNETI_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Permissions-Policy "microphone=(self), camera=(), geolocation=()"
+		-Server
+	}
+
+	# API and probes go to Spring Boot; nothing else of the actuator is published.
+	@api path /api/* /actuator/health /actuator/health/*
+	handle @api {
+		request_body {
+			max_size 11MB
+		}
+		reverse_proxy backend:8080
+	}
+
+	handle {
+		root * /srv/web
+		try_files {path} /index.html
+		file_server
+	}
+}

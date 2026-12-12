@@ -1,0 +1,73 @@
+# Production-like stack (P18): TLS proxy in front, nothing else reachable from outside.
+#   cp infra/.env.example infra/.env.prod          # fill real values (never commit)
+#   ./scripts/build-web.sh https://<domain>         # Flutter Web into app/build/web
+#   docker compose -f infra/docker-compose.prod.yml --env-file infra/.env.prod up -d --wait
+name: karneti-prod
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: karneti
+      POSTGRES_USER: ${DB_USER:-karneti}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]   # private volume, no published port
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d karneti"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    image: ${KARNETI_IMAGE:-karneti-backend:local}
+    build: ../backend
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/karneti
+      DB_USER: ${DB_USER:-karneti}
+      DB_PASSWORD: ${DB_PASSWORD}
+      KARNETI_JWT_SECRET: ${KARNETI_JWT_SECRET:?set KARNETI_JWT_SECRET}
+      KARNETI_OTP_PEPPER: ${KARNETI_OTP_PEPPER:?set KARNETI_OTP_PEPPER}
+      KARNETI_CORS_ORIGINS: https://${KARNETI_DOMAIN:?set KARNETI_DOMAIN}
+      KARNETI_COOKIE_SECURE: "true"
+      DEEPGRAM_API_KEY: ${DEEPGRAM_API_KEY:-}
+      KARNETI_VOICE_QUOTA: ${KARNETI_VOICE_QUOTA:-200}
+      KARNETI_VOICE_BUDGET_SECONDS: ${KARNETI_VOICE_BUDGET_SECONDS:-36000}
+      KARNETI_VOICE_DIR: /data/voice
+      SPRING_MAIL_HOST: ${SMTP_HOST:?set SMTP_HOST}
+      SPRING_MAIL_PORT: ${SMTP_PORT:-587}
+      SPRING_MAIL_USERNAME: ${SMTP_USER:-}
+      SPRING_MAIL_PASSWORD: ${SMTP_PASSWORD:-}
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=75
+    volumes: [voice:/data/voice]                  # private audio, backed up with the DB
+    expose: ["8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health/readiness | grep -q UP"]
+      interval: 10s
+      timeout: 3s
+      retries: 30
+
+  proxy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      KARNETI_DOMAIN: ${KARNETI_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../app/build/web:/srv/web:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      backend: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  voice:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,135 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1797079747923,
+  "projectRoot": "C:\\Users\\ktari\\kredit",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "app",
+      "docs",
+      "scripts"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "app": {
+      "path": "app",
+      "purpose": "Application code",
+      "fileCount": 9,
+      "lastAccessed": 1797079747829,
+      "keyFiles": [
+        "analysis_options.yaml",
+        "karneti.iml",
+        "l10n.yaml",
+        "pubspec.lock",
+        "pubspec.yaml"
+      ]
+    },
+    "backend": {
+      "path": "backend",
+      "purpose": null,
+      "fileCount": 7,
+      "lastAccessed": 1797079747830,
+      "keyFiles": [
+        "Dockerfile",
+        "mvnw",
+        "mvnw.cmd",
+        "pom.xml"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 16,
+      "lastAccessed": 1797079747831,
+      "keyFiles": [
+        "ARCHITECTURE.md",
+        "ERD.md",
+        "Karneti_UI_UX_Design_Book_V2.pdf",
+        "OFFLINE.md",
+        "openapi.json"
+      ]
+    },
+    "infra": {
+      "path": "infra",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1797079747832,
+      "keyFiles": [
+        "Caddyfile",
+        "docker-compose.prod.yml",
+        "docker-compose.yml"
+      ]
+    },
+    "prompts": {
+      "path": "prompts",
+      "purpose": null,
+      "fileCount": 20,
+      "lastAccessed": 1797079747832,
+      "keyFiles": [
+        "P00.md",
+        "P01.md",
+        "P02.md",
+        "P03.md",
+        "P04.md"
+      ]
+    },
+    "scripts": {
+      "path": "scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 8,
+      "lastAccessed": 1797079747833,
+      "keyFiles": [
+        "backup.sh",
+        "bootstrap.ps1",
+        "build-web.sh",
+        "build.ps1",
+        "restore.sh"
+      ]
+    },
+    "app\\assets": {
+      "path": "app\\assets",
+      "purpose": "Static assets",
+      "fileCount": 0,
+      "lastAccessed": 1797079747834,
+      "keyFiles": []
+    },
+    "app\\build": {
+      "path": "app\\build",
+      "purpose": "Build output",
+      "fileCount": 1,
+      "lastAccessed": 1797079747835,
+      "keyFiles": []
+    },
+    "backend\\src": {
+      "path": "backend\\src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1797079747836,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [],
+  "userDirectives": []
+}

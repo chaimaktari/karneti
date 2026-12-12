@@ -1,0 +1,50 @@
+name: karneti
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: karneti
+      POSTGRES_USER: ${DB_USER:-karneti}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in infra/.env}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d karneti"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ../backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/karneti
+      DB_USER: ${DB_USER:-karneti}
+      DB_PASSWORD: ${DB_PASSWORD}
+      KARNETI_JWT_SECRET: ${KARNETI_JWT_SECRET:?set KARNETI_JWT_SECRET in infra/.env}
+      KARNETI_OTP_PEPPER: ${KARNETI_OTP_PEPPER:?set KARNETI_OTP_PEPPER in infra/.env}
+      KARNETI_CORS_ORIGINS: ${KARNETI_CORS_ORIGINS:-}
+      KARNETI_COOKIE_SECURE: ${KARNETI_COOKIE_SECURE:-false}
+      DEEPGRAM_API_KEY: ${DEEPGRAM_API_KEY:-}
+      KARNETI_VOICE_QUOTA: ${KARNETI_VOICE_QUOTA:-200}
+      KARNETI_VOICE_BUDGET_SECONDS: ${KARNETI_VOICE_BUDGET_SECONDS:-36000}
+      KARNETI_VOICE_DIR: /data/voice
+      SPRING_MAIL_HOST: mailpit
+      SPRING_MAIL_PORT: 1025
+    volumes: [voice:/data/voice]
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health/readiness | grep -q UP"]
+      interval: 10s
+      timeout: 3s
+      retries: 30
+
+  # Dev-only SMTP catcher: reset codes appear at http://localhost:8025, nothing leaves the machine.
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+
+volumes:
+  pgdata:
+  voice:

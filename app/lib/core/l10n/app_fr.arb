@@ -1,0 +1,471 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Karneti",
+  "tagline": "Votre carnet, dans votre poche.",
+  "tabHome": "Accueil",
+  "tabCustomers": "Clients",
+  "tabSettings": "Réglages",
+  "currency": "DT",
+  "statusOwes": "Reste à payer",
+  "statusNearLimit": "Attention : plafond proche",
+  "statusBlocked": "Plafond dépassé",
+  "statusPaid": "Tout est payé",
+  "offlineBanner": "Sans Internet. Vous pouvez continuer à travailler.",
+  "confirm": "Confirmer",
+  "cancel": "Annuler",
+  "comingSoon": "Écran en préparation.",
+  "emptyCustomers": "Aucun client pour l'instant.",
+  "designPreview": "Aperçu du design",
+  "amountLabel": "Montant",
+  "amountInvalid": "Montant invalide",
+  "amountTooPrecise": "Trois décimales au maximum",
+  "amountTooLarge": "Montant trop grand",
+  "addCredit": "Ajouter un crédit",
+  "receiveMoney": "Recevoir de l’argent",
+  "welcomeBack": "Bon retour !",
+  "loginSubtitle": "Retrouvez les crédits de votre magasin.",
+  "loginField": "Téléphone ou e-mail",
+  "loginHint": "Votre identifiant",
+  "passwordField": "Mot de passe",
+  "passwordHint": "Votre mot de passe",
+  "forgotPassword": "Mot de passe oublié ?",
+  "signIn": "Se connecter",
+  "createAccount": "Créer un compte",
+  "showPassword": "Afficher le mot de passe",
+  "hidePassword": "Masquer le mot de passe",
+  "registerTitle": "Créer son compte",
+  "registerSubtitle": "Quelques informations, et c’est parti.",
+  "firstName": "Votre prénom",
+  "passwordRule": "8 caractères ou plus",
+  "confirmPassword": "Confirmer le mot de passe",
+  "confirmHint": "Répéter le mot de passe",
+  "createMyAccount": "Créer mon compte",
+  "alreadyRegistered": "Déjà inscrit ? Se connecter",
+  "forgotTitle": "Mot de passe oublié ?",
+  "forgotSubtitle": "Indiquez votre téléphone ou e-mail pour récupérer votre compte.",
+  "sendCode": "Envoyer le code",
+  "codeSingleUse": "Le code est à usage unique.",
+  "resetTitle": "Choisir un mot de passe",
+  "resetSubtitle": "Saisissez le code reçu et choisissez un nouveau mot de passe.",
+  "codeField": "Code de vérification",
+  "newPassword": "Nouveau mot de passe",
+  "save": "Enregistrer",
+  "resendCode": "Renvoyer le code",
+  "forgotSent": "Si un compte existe, un code a été envoyé.",
+  "resetDone": "Mot de passe modifié. Connectez-vous.",
+  "sessionClosed": "Session fermée",
+  "seeYou": "À bientôt !",
+  "loggedOutText": "Vous êtes déconnecté. Reconnectez-vous pour retrouver votre magasin.",
+  "fieldRequired": "Champ obligatoire",
+  "passwordsDiffer": "Les mots de passe ne correspondent pas",
+  "errBadCredentials": "Identifiant ou mot de passe incorrect.",
+  "errLoginTaken": "Un compte existe déjà avec cet identifiant.",
+  "errWeakPassword": "Le mot de passe doit contenir 8 caractères ou plus.",
+  "errInvalidLogin": "Numéro de téléphone ou e-mail invalide.",
+  "errPhoneNotSupported": "L’inscription par téléphone n’est pas encore disponible. Utilisez un e-mail.",
+  "errInvalidCode": "Code invalide ou expiré.",
+  "errRateLimited": "Trop d’essais. Réessayez plus tard.",
+  "errNetwork": "Pas de connexion au serveur. Vérifiez Internet.",
+  "errSession": "Session expirée. Reconnectez-vous.",
+  "errGeneric": "Une erreur est survenue. Réessayez.",
+  "welcomeName": "Bienvenue, {name} !",
+  "@welcomeName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingSubtitle": "Un seul choix et la langue",
+  "tradeQuestion": "Quel est votre métier ?",
+  "tradeHelp": "Pour adapter les mots reconnus dans vos notes vocales.",
+  "tradeGROCERY": "Épicerie",
+  "tradePRODUCE": "Fruits et légumes",
+  "tradeCLOTHING": "Vêtements",
+  "tradeMECHANIC": "Mécanique",
+  "tradeHARDWARE": "Quincaillerie",
+  "tradeOTHER": "Autre",
+  "languageLabel": "Langue",
+  "french": "Français",
+  "arabic": "Arabe",
+  "start": "Commencer",
+  "chooseTrade": "Choisissez un métier.",
+  "myCustomers": "Mes clients",
+  "searchCustomer": "Chercher un client",
+  "newCustomer": "Nouveau client",
+  "onlyNameRequired": "Seul le nom est obligatoire",
+  "nameEnough": "Le prénom suffit pour commencer.",
+  "customerName": "Nom du client",
+  "phoneOptional": "Téléphone (facultatif)",
+  "phoneHint": "Ex. 20 123 456",
+  "noteOptional": "Note (facultative)",
+  "noteHint": "Ex. voisin du magasin",
+  "addCustomer": "Ajouter le client",
+  "owesYou": "Il vous doit",
+  "hePaid": "Il a payé",
+  "lastOperations": "Dernières opérations",
+  "seeAll": "Voir tout",
+  "pickCustomer": "Choisir un client",
+  "tapAName": "Touchez un nom",
+  "tapHint": "Touchez un client pour saisir le montant.",
+  "editCustomer": "Modifier le client",
+  "archiveCustomer": "Archiver le client",
+  "archiveOnlyZero": "Archivage possible seulement si tout est payé.",
+  "statusLimitReached": "Ajout de crédit bloqué",
+  "noResults": "Aucun client ne correspond.",
+  "errVersionConflict": "Modifié sur un autre appareil. Rechargez.",
+  "errHasBalance": "Ce client doit encore de l’argent.",
+  "retry": "Réessayer",
+  "noOperations": "Aucune opération pour l’instant.",
+  "archiveConfirm": "Le client disparaîtra de la liste. Son historique est conservé.",
+  "@canStillTake": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@afterCreditReached": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@creditBlocked": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "@youCanAddAtMost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@nowOwes": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@limitNearAlert": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "@alertFrom90": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@lowerLimitWarning": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "creditAmount": "Montant du crédit",
+  "purchaseNote": "Note des achats (facultative)",
+  "purchaseNoteHint": "Ex. 2 kg de tomates, 3 pains",
+  "newBalance": "Nouveau solde",
+  "saveCredit": "Enregistrer le crédit",
+  "selectedCustomer": "Client sélectionné",
+  "canStillTake": "Il peut encore prendre {amount} DT",
+  "afterCreditReached": "Après ce crédit : {amount} DT. Le plafond sera atteint.",
+  "needPaymentFirst": "Il faudra un paiement avant un nouvel achat à crédit.",
+  "creditBlocked": "Crédit bloqué : maximum {limit} DT.",
+  "youCanAddAtMost": "Vous pouvez ajouter {amount} DT au plus.",
+  "balanceAfter": "Solde après ajout",
+  "creditAdded": "Crédit ajouté !",
+  "nowOwes": "{name} vous doit maintenant {amount} DT.",
+  "limitNearAlert": "Attention : plafond de {limit} DT proche.",
+  "amountReference": "Le montant saisi fait foi",
+  "done": "Terminé",
+  "seeDetail": "Voir le détail",
+  "limitTitle": "Plafond de crédit",
+  "limitSubtitle": "Une règle pour tous les clients",
+  "sameLimitAll": "Même limite pour tous vos clients.",
+  "limitEnabled": "Plafond activé",
+  "appliedToShop": "Appliqué à tout le magasin",
+  "maxPerCustomer": "Maximum par client",
+  "alertFrom90": "Alerte automatique à partir de 90 % ({amount} DT).",
+  "beyondLimitNoCredit": "Au-delà du plafond, aucun nouveau crédit ne peut être ajouté.",
+  "lowerLimitWarning": "{count} client(s) dépassent déjà ce plafond : leur solde est conservé, seuls les paiements restent possibles.",
+  "limitSaved": "Plafond enregistré.",
+  "errLimitExceeded": "Plafond dépassé.",
+  "paymentSaved": "Paiement enregistré",
+  "shareReceipt": "Partager le reçu",
+  "howMuchPaid": "Combien a-t-il payé ?",
+  "payAll": "Tout régler : {amount} DT",
+  "@payAll": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingToPay": "Il reste à payer",
+  "confirmPayment": "Confirmer le paiement",
+  "paymentTooHigh": "Le paiement dépasse ce qu’il doit ({amount} DT).",
+  "@paymentTooHigh": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToPay": "Ce client ne doit rien.",
+  "historyOf": "Historique de {name}",
+  "@historyOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "allOperations": "Toutes les opérations",
+  "loadMore": "Afficher plus",
+  "entryCredit": "Achat à crédit",
+  "entryPayment": "Argent reçu",
+  "entryReversal": "Correction",
+  "reversedTag": "Corrigé",
+  "creditDetail": "Détail de l’achat",
+  "paymentDetail": "Détail du paiement",
+  "correctionDetail": "Détail de la correction",
+  "creditRecorded": "Crédit enregistré",
+  "purchaseNoteTitle": "Note des achats",
+  "recordedOn": "Enregistré par le serveur le {date}",
+  "@recordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportError": "Signaler une erreur",
+  "correctError": "Corriger une erreur",
+  "creditConcerned": "Crédit concerné",
+  "why": "Pourquoi ?",
+  "whyHint": "Ex. mauvais montant",
+  "reversalExplain": "Le crédit initial reste dans l’historique. La correction annule son montant.",
+  "confirmCorrection": "Confirmer la correction",
+  "reasonRequired": "Indiquez la raison de la correction.",
+  "correctionReason": "Raison : {reason}",
+  "@correctionReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "correctionSaved": "Correction enregistrée",
+  "alreadyCorrected": "Ce crédit a déjà été corrigé.",
+  "cannotCorrect": "Correction impossible : le solde deviendrait négatif. Enregistrez d’abord la situation réelle.",
+  "myShop": "Mon magasin",
+  "customersOweMe": "Mes clients me doivent",
+  "debtorsCount": "{count, plural, =0{Aucun client n’a de crédit} =1{1 client a un crédit} other{{count} clients ont un crédit}}",
+  "@debtorsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addFirstCustomer": "Ajouter mon premier client",
+  "noCustomersYet": "Votre carnet est vide. Commencez par ajouter un client.",
+  "checkVoice": "Vérifier le vocal",
+  "recognizedText": "Texte reconnu — à vérifier",
+  "detectedPurchases": "Achats détectés",
+  "quantityAndUnit": "Quantité et unité",
+  "toCheck": "À vérifier",
+  "unknownProduct": "Produit non reconnu",
+  "editText": "Modifier le texte",
+  "useThisNote": "Utiliser cette note",
+  "ignoreItem": "Ignorer",
+  "noDetected": "Aucun achat reconnu. Le texte reste dans la note.",
+  "quantity": "Quantité",
+  "unit": "Unité",
+  "noUnit": "Sans unité",
+  "quantityInvalid": "Quantité invalide (3 décimales au plus).",
+  "unit_kg": "kg",
+  "unit_g": "g",
+  "unit_l": "litre",
+  "unit_piece": "pièce(s)",
+  "unit_tray": "plateau",
+  "unit_pack": "paquet",
+  "unit_box": "boîte",
+  "unit_bottle": "bouteille",
+  "amountUnchanged": "Le montant saisi reste inchangé.",
+  "voiceNoteTitle": "Note vocale",
+  "speakNaturally": "Parlez naturellement",
+  "inTunisianDialect": "En dialecte tunisien",
+  "voiceWillBeText": "Votre vocal sera transformé en texte.",
+  "startRecording": "Commencer l’enregistrement",
+  "stopRecording": "Arrêter l’enregistrement",
+  "recordVoice": "Enregistrer un vocal",
+  "voiceConsentTitle": "Envoyer le vocal ?",
+  "voiceConsentText": "L’audio est envoyé à notre serveur puis à un service de transcription. Il est gardé 30 jours au plus puis supprimé. Le montant n’est jamais modifié.",
+  "accept": "J’accepte",
+  "micDenied": "Micro refusé. Vous pouvez écrire la note à la main.",
+  "recordingUnsupported": "L’enregistrement n’est pas disponible sur cet appareil. Écrivez la note.",
+  "writeNote": "Écrire la note",
+  "sendingVoice": "Envoi du vocal…",
+  "transcribing": "Transcription en cours…",
+  "pendingTitle": "Transcription en attente",
+  "pendingText": "Le vocal est gardé sur l’appareil. Réessayez quand le réseau revient.",
+  "retrySend": "Réessayer l’envoi",
+  "continueWithout": "Continuer sans transcription",
+  "voiceFailed": "La transcription a échoué.",
+  "voiceEmpty": "Rien n’a été compris. Réessayez ou écrivez la note.",
+  "voiceQuota": "Quota vocal atteint ce mois-ci. Écrivez la note.",
+  "voiceUnavailable": "Vocal indisponible pour le moment. Écrivez la note.",
+  "listenVoice": "Écouter le vocal",
+  "replayVoice": "Réécouter le vocal",
+  "settingsTitle": "Réglages",
+  "account": "Compte",
+  "tradeLabel": "Métier",
+  "tradeChanged": "Métier enregistré. Vos notes ne changent pas.",
+  "creditLimit": "Plafond global",
+  "limitOff": "Désactivé",
+  "security": "Sécurité",
+  "backup": "Sauvegarde",
+  "backupText": "Vos opérations sont enregistrées sur le serveur Karneti.",
+  "logout": "Se déconnecter",
+  "logoutConfirm": "Se déconnecter de cet appareil ?",
+  "languageTitle": "Langue de l’application",
+  "languageHelp": "L’arabe s’affiche de droite à gauche.",
+  "languageSaved": "Langue enregistrée.",
+  "changePassword": "Changer le mot de passe",
+  "currentPassword": "Mot de passe actuel",
+  "passwordChanged": "Mot de passe changé. Les autres appareils sont déconnectés.",
+  "errWrongPassword": "Mot de passe actuel incorrect.",
+  "errForbidden": "Action réservée au propriétaire.",
+  "localLock": "Verrouillage de l’application",
+  "localLockHelp": "Code PIN demandé à l’ouverture de Karneti sur cet appareil.",
+  "lockUnsupported": "Verrouillage local indisponible ici. Votre session reste protégée par le serveur.",
+  "choosePin": "Choisir un code PIN",
+  "confirmPin": "Confirmer le code PIN",
+  "pinRule": "4 à 6 chiffres",
+  "pinsDiffer": "Les codes ne correspondent pas",
+  "pinEnabled": "Verrouillage activé.",
+  "pinDisabled": "Verrouillage désactivé.",
+  "biometricUnlock": "Déverrouiller par empreinte ou visage",
+  "biometricUnavailable": "Biométrie indisponible sur cet appareil.",
+  "unlockTitle": "Karneti est verrouillé",
+  "enterPin": "Entrez votre code PIN",
+  "unlock": "Déverrouiller",
+  "wrongPin": "Code incorrect. {count} essais restants.",
+  "@wrongPin": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinThrottled": "Trop d’essais. Réessayez dans {seconds} s.",
+  "@pinThrottled": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "pinWiped": "Trop d’essais. Reconnectez-vous avec votre mot de passe.",
+  "offlineExpired": "Connexion requise : reconnectez-vous en ligne.",
+  "useBiometrics": "Utiliser la biométrie",
+  "unlockReason": "Déverrouiller Karneti",
+  "usePassword": "Se reconnecter avec le mot de passe",
+  "statementTitle": "Relevé",
+  "statementOf": "Relevé de {name}",
+  "@statementOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statementDate": "Établi le {date}",
+  "@statementDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "seeStatement": "Voir le relevé",
+  "totalPurchases": "Total des achats",
+  "moneyReceived": "Argent reçu",
+  "correctionsTotal": "Corrections",
+  "balanceDue": "Solde à payer",
+  "openingBalance": "Solde au début de la période",
+  "periodAll": "Tout",
+  "periodMonth": "Ce mois",
+  "period30": "30 jours",
+  "shareWhatsApp": "Partager sur WhatsApp",
+  "savePdf": "Enregistrer PDF",
+  "pdfSaved": "PDF enregistré.",
+  "shareHint": "Rien n’est envoyé automatiquement : vous choisissez l’application.",
+  "notSynced": "Non synchronisé : chiffres de la dernière consultation.",
+  "statementTruncated": "Seules les 1000 dernières opérations sont listées ; les totaux couvrent toute la période.",
+  "generatedBy": "Établi avec Karneti",
+  "receiptTitle": "Reçu",
+  "dateLabel": "Date",
+  "operation": "Opération",
+  "balanceLabel": "Solde",
+  "amountsInDt": "Montants en dinars tunisiens (DT), 3 décimales.",
+  "statementFile": "releve",
+  "receiptFile": "recu",
+  "syncTitle": "Synchronisation",
+  "pendingOps": "{count, plural, =1{1 opération en attente d’envoi} other{{count} opérations en attente d’envoi}}",
+  "@pendingOps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rejectedOps": "{count, plural, =1{1 opération refusée par le serveur} other{{count} opérations refusées par le serveur}}",
+  "@rejectedOps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncNow": "Synchroniser maintenant",
+  "allSynced": "Tout est à jour.",
+  "pendingTag": "À sauvegarder",
+  "rejectedTag": "À vérifier",
+  "savedOnDevice": "Enregistré sur cet appareil. Envoi automatique au retour d’Internet.",
+  "confirmedBalance": "Solde confirmé : {amount} DT",
+  "@confirmedBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "removeRejected": "Retirer",
+  "rejectedHelp": "Une opération refusée ne compte pas dans le solde. Retirez-la puis refaites-la si besoin.",
+  "webOnlineOnly": "Sur le Web, Karneti fonctionne seulement avec Internet.",
+  "offlineReadOnly": "Sans Internet, ce réglage est en lecture seule.",
+  "recreateOp": "Refaire",
+  "logoutBlockedTitle": "Pas encore sauvegardé",
+  "logoutBlockedText": "Des opérations de cet appareil ne sont pas encore sur le serveur. Restez connecté jusqu’à ce que tout soit à jour.",
+  "stayConnected": "Rester connecté",
+  "logoutNeedsNetwork": "Connexion Internet requise pour se déconnecter.",
+  "logoutOfflineLocked": "Sans Internet : Karneti est verrouillé au lieu d’être déconnecté."
+}
