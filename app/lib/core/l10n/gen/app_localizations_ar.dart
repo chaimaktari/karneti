@@ -578,6 +578,17 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String debtorsLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حرفاء عليهم كريدي',
+      one: 'حريف عليه كريدي',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get addFirstCustomer => 'زيد أوّل حريف';
 
   @override

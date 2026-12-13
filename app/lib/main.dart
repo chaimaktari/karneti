@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/l10n/gen/app_localizations.dart';
@@ -29,6 +30,8 @@ class KarnetiApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Arabic UI keeps Western digits (0-9) everywhere, dates and PDFs included (merchant's choice).
+    DateFormat.useNativeDigitsByDefaultFor('ar', false);
     // The business language (server profile) drives the UI language on any device.
     ref.listen(authProvider, (_, next) {
       if (next is SignedOut) clearStatementCache();

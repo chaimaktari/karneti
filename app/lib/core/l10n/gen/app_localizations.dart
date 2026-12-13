@@ -1151,6 +1151,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Aucun client n’a de crédit} =1{1 client a un crédit} other{{count} clients ont un crédit}}'**
   String debtorsCount(int count);
 
+  /// Home: label under the number of customers who owe money
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{client avec crédit} other{clients avec crédit}}'**
+  String debtorsLabel(int count);
+
   /// No description provided for @addFirstCustomer.
   ///
   /// In fr, this message translates to:

@@ -29,7 +29,10 @@ prompts/    Prompts numérotés
 cd app; flutter run -d chrome    # ou -d windows / un appareil Android
 ./scripts/test.ps1               # flutter analyze + test, mvnw verify (Testcontainers si Docker, sinon PostgreSQL embarqué)
 ```
-Sans Docker, le backend peut tourner contre un PostgreSQL local : `DB_URL`, `DB_USER`, `DB_PASSWORD` puis `./mvnw spring-boot:run`.
+Sans Docker (PostgreSQL 16 installé, GNU make + Git Bash) : `make dev-local` crée au premier lancement une base de dev propre au projet
+(`infra/pgdata`, 127.0.0.1:5433, mot de passe de `infra/.env`, aucun mot de passe `postgres` requis), puis lance le backend sur
+**http://localhost:8081** (8080 est souvent pris sous Windows). App : `flutter run --dart-define=API_BASE_URL=http://localhost:8081`.
+Arrêt de la base : `make db-stop`.
 
 ### Authentification (P03)
 Variables obligatoires : `KARNETI_JWT_SECRET` (≥ 32 caractères), `KARNETI_OTP_PEPPER` (≥ 16). Générer : `[Convert]::ToBase64String((1..48|%{Get-Random -Max 256}))`.

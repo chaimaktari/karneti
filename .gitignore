@@ -22,3 +22,6 @@ audio/
 *.iml
 .DS_Store
 Thumbs.db
+infra/pgdata/
+infra/.pwtmp
+backend/data/

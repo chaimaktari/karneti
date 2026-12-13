@@ -588,6 +588,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String debtorsLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'clients avec crédit',
+      one: 'client avec crédit',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get addFirstCustomer => 'Ajouter mon premier client';
 
   @override

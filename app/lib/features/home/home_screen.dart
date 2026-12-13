@@ -108,31 +108,74 @@ class HomeScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Card(
-                color: KColors.primaryDeep,
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l.customersOweMe,
-                        style: const TextStyle(color: KColors.white),
-                      ),
-                      MoneyText(
-                        d.totalOwed,
-                        style: const TextStyle(
-                          color: KColors.white,
-                          fontSize: 34,
-                          fontWeight: FontWeight.w700,
+              // Two cards side by side: amount owed, then how many customers owe it.
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: Card(
+                        margin: EdgeInsets.zero,
+                        color: KColors.primaryDeep,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                l.customersOweMe,
+                                style: const TextStyle(color: KColors.white),
+                              ),
+                              const SizedBox(height: 4),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerStart,
+                                child: MoneyText(
+                                  d.totalOwed,
+                                  style: const TextStyle(
+                                    color: KColors.white,
+                                    fontSize: 30,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                      Text(
-                        l.debtorsCount(d.debtors),
-                        style: const TextStyle(color: KColors.white),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      flex: 2,
+                      child: Semantics(
+                        label: l.debtorsCount(d.debtors),
+                        excludeSemantics: true,
+                        child: Card(
+                          margin: EdgeInsets.zero,
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  '${d.debtors}',
+                                  style: const TextStyle(
+                                    color: KColors.primaryDeep,
+                                    fontSize: 30,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Text(l.debtorsLabel(d.debtors)),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 16),

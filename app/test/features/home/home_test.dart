@@ -18,7 +18,9 @@ void main() {
     await h.pump(t, size: const Size(390, 1200), at: '/home');
     expect(find.text('Mes clients me doivent'), findsOneWidget);
     expect(find.text('279,500 DT'), findsOneWidget);
-    expect(find.text('3 clients ont un crédit'), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
+    expect(find.text('clients avec crédit'), findsOneWidget);
+    expect(find.bySemanticsLabel('3 clients ont un crédit'), findsOneWidget);
     expect(find.text('Reste à payer'), findsOneWidget);
     expect(find.text('Attention : plafond proche'), findsOneWidget);
     expect(find.text('Plafond dépassé'), findsOneWidget);
@@ -48,7 +50,7 @@ void main() {
     final h = Harness();
     await h.pump(t, at: '/home');
     expect(find.text('0,000 DT'), findsOneWidget);
-    expect(find.text('Aucun client n’a de crédit'), findsOneWidget);
+    expect(find.bySemanticsLabel('Aucun client n’a de crédit'), findsOneWidget);
     expect(find.text('Ajouter un crédit'), findsNothing);
     await t.tap(find.text('Ajouter mon premier client'));
     await t.pumpAndSettle();

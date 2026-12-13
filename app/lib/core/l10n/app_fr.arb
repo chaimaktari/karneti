@@ -284,6 +284,15 @@
       }
     }
   },
+  "debtorsLabel": "{count, plural, =1{client avec crédit} other{clients avec crédit}}",
+  "@debtorsLabel": {
+    "description": "Home: label under the number of customers who owe money",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "addFirstCustomer": "Ajouter mon premier client",
   "noCustomersYet": "Votre carnet est vide. Commencez par ajouter un client.",
   "checkVoice": "Vérifier le vocal",

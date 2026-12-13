@@ -176,6 +176,7 @@
   "myShop": "حانوتي",
   "customersOweMe": "الحرفاء عليهم ليّ",
   "debtorsCount": "{count, plural, =0{حتى حريف ما عليه كريدي} =1{حريف واحد عليه كريدي} other{{count} حرفاء عليهم كريدي}}",
+  "debtorsLabel": "{count, plural, =1{حريف عليه كريدي} other{حرفاء عليهم كريدي}}",
   "addFirstCustomer": "زيد أوّل حريف",
   "noCustomersYet": "الكرني فارغ. ابدا بزيادة حريف.",
   "checkVoice": "راجع الفوكال",
